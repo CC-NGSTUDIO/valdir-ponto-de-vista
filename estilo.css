@@ -39,7 +39,7 @@ section[id] { scroll-margin-top: calc(var(--barra-h) + 24px); }
 .btn-ava, .btn-linha, .btn-redondo { position: relative; display: inline-flex; align-items: center; min-height: 52px; border: 0; border-radius: 999px; font: 700 16px/1 var(--texto); text-decoration: none; cursor: pointer; transition: background-color .25s, box-shadow .25s, color .25s, transform .15s var(--ease); }
 .btn-ava:active, .btn-linha:active, .btn-redondo:active, .filtro:active, .opcao:active span { transform: scale(.96); }
 /* ícone da marca em repouso; no hover ele desliza e o texto aparece (padrão Matilde/Millena) */
-.btn-ava { min-width: 232px; padding: 0 68px 0 26px; background: var(--laranja); color: var(--grafite); box-shadow: 0 14px 30px -16px rgb(247 99 37 / .75); }
+.btn-ava { flex-shrink: 0; min-width: 232px; padding: 0 68px 0 26px; background: var(--laranja); color: var(--grafite); box-shadow: 0 14px 30px -16px rgb(247 99 37 / .75); }
 .btn-ava:hover { background: #FF7A3F; }
 .btn-ava-icone { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--grafite); color: var(--papel); transform: translate(-50%, -50%); transition: left .7s var(--ease), transform .7s var(--ease); }
 .btn-ava-icone svg { width: 22px; height: 22px; }
@@ -108,7 +108,7 @@ section[id] { scroll-margin-top: calc(var(--barra-h) + 24px); }
 .visor.clique .c1 { transform: translate(6px, 6px); } .visor.clique .c2 { transform: translate(-6px, 6px); }
 .visor.clique .c3 { transform: translate(6px, -6px); } .visor.clique .c4 { transform: translate(-6px, -6px); }
 .visor-info { position: absolute; left: 52px; right: 52px; top: 18px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; color: #fff; font: 700 12.5px/1 var(--texto); letter-spacing: .06em; text-transform: uppercase; }
-.visor-info > span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px; background: rgb(0 0 0 / .45); }
+.visor-info > span { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px; background: rgb(0 0 0 / .45); }
 .vi-foco i { width: 8px; height: 8px; border-radius: 50%; background: #fff; transition: background-color .25s; }
 .visor.focado .vi-foco i { background: var(--laranja); }
 .vi-cont { font-variant-numeric: tabular-nums; }
@@ -273,15 +273,18 @@ legend { padding: 0; margin-bottom: 12px; font-weight: 800; font-size: 16px; }
   :root { --barra-h: 58px; }
   body { font-size: 16.5px; }
   .barra { top: 10px; width: calc(100% - 20px); padding-left: 16px; }
-  .barra-marca .logo { height: 27px; }
+  .barra-marca { flex: 0 1 auto; min-width: 0; }
+  .barra-marca .logo { width: 122px; max-width: 100%; height: auto; }
+  .barra .so-largo { display: none; }
   .btn-ava--barra .btn-ava-txt { font-size: 14px; }
   .visor-info { left: 46px; right: 46px; top: 14px; font-size: 11px; }
+  .visor-info > span { padding: 6px 9px; gap: 6px; }
   .visor-canto { width: 20px; height: 20px; }
   .cap-texto h1 { font-size: clamp(2.1rem, 9vw, 2.7rem); }
   .cap-texto h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
   .cap-texto p { font-size: 16.5px; margin-top: 10px; }
   .acoes { margin-top: 18px; }
-  .acoes .btn-ava { flex: 1 1 auto; }
+  .acoes .btn-ava { flex: 1 0 auto; }
   .faixa { margin: -18px 0; padding: 10px 0; }
   .livro { --pad: 10px; aspect-ratio: 4 / 5; grid-template-columns: 1fr; }
   .pag-esq, .lombada { display: none; }
